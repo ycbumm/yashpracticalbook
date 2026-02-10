@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Practical Notebook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar / List of Practicals -->
+        <aside class="sidebar">
+            <div class="user-profile-section">
+                <input type="text" id="college-name" placeholder="College Name" class="sidebar-input highlight" />
+                <input type="text" id="student-name" placeholder="Student Name" class="sidebar-input" />
+                <input type="text" id="semester" placeholder="Semester (e.g. Sem 4)" class="sidebar-input" />
+            </div>
+            <header class="sidebar-header">
+                <h2>Contents</h2>
+                <button id="add-btn" class="icon-btn" aria-label="Add New Practical">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+            </header>
+            <ul id="practical-list" class="practical-list">
+                <!-- List items will be injected here -->
+                <li class="empty-state">No practicals yet. Click + to add one.</li>
+            </ul>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <h1 id="notebook-title">My Practical Notebook</h1>
+                <div class="actions">
+                    <button id="linkedin-btn" class="share-btn">Share on LinkedIn</button>
+                    <button id="save-btn" class="primary-btn">Save Entry</button>
+                    <button id="delete-btn" class="danger-btn hidden">Delete</button>
+                </div>
+            </header>
+
+            <div id="editor-container" class="notebook-page">
+                <!-- Experiment Meta -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="exp-no">Experiment No.</label>
+                        <input type="text" id="exp-no" placeholder="01">
+                    </div>
+                    <div class="input-group">
+                        <label for="exp-date">Date</label>
+                        <input type="date" id="exp-date">
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="exp-title">Title</label>
+                    <input type="text" id="exp-title" placeholder="e.g. Acid-Base Titration" class="title-input">
+                </div>
+
+                <!-- Sections -->
+                <section class="notebook-section">
+                    <h3>Aim</h3>
+                    <textarea id="aim" rows="3" placeholder="What is the objective of this practical?"></textarea>
+                </section>
+
+                <section class="notebook-section">
+                    <h3>Principle</h3>
+                    <textarea id="principle" rows="4" placeholder="Describe the theoretical background..."></textarea>
+                </section>
+
+                <section class="notebook-section">
+                    <h3>Procedure</h3>
+                    <textarea id="procedure" rows="6" placeholder="Step-by-step process..."></textarea>
+                </section>
+
+                <section class="notebook-section photo-section">
+                    <h3>Performance Photos</h3>
+                    <div class="photo-upload-area" id="photo-upload-area">
+                        <div class="upload-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <p>Drag & Drop photos here or <span>browse</span></p>
+                            <input type="file" id="photo-input" multiple accept="image/*" hidden>
+                        </div>
+                        <div id="photo-preview-grid" class="preview-grid"></div>
+                    </div>
+                </section>
+
+                <section class="notebook-section">
+                    <h3>Result</h3>
+                    <textarea id="result" rows="3" placeholder="What was the outcome?"></textarea>
+                </section>
+
+                <section class="notebook-section">
+                    <h3>Skills Learned</h3>
+                    <textarea id="skills" rows="3"
+                        placeholder="What technical or analytical skills did you acquire?"></textarea>
+                </section>
+            </div>
+        </main>
+    </div>
+    <div class="made-by">Made by Yash Kunadiya</div>
+    <script src="script.js"></script>
+</body>
+
+</html>
